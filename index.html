@@ -7,13 +7,113 @@
 <meta name="description" content="Michael Oktavian (Ekel / EoN): embedded systems, AI and project management engineer. Portfolio, experience, projects and certificates.">
 <meta name="theme-color" content="#f7f2f8">
 <link rel="icon" type="image/png" href="Asset/brand/favicon.png">
+<script>document.documentElement.className += " js is-loading";</script>
+<link rel="preload" as="image" href="Asset/loader/repair-poster.webp" type="image/webp">
 <script>
   /* apply a saved theme before first paint */
   try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
 <link rel="stylesheet" href="style.css">
+<style id="loader-css">
+
+html.is-loading { overflow: hidden; }
+.ld { display: none; }
+.js .ld {
+--p: 0;
+--ld-fill-a: #f2a9bb; --ld-fill-b: #f7d98f;
+--ld-track: rgba(58, 48, 64, .12);
+display: grid; place-items: center; align-content: center;
+position: fixed; inset: 0; z-index: 9999; overflow: hidden;
+background: var(--paper, #f7f2f8); color: var(--ink, #3a3040);
+transition: opacity .7s ease, transform .7s ease, visibility 0s .7s;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .ld { --ld-track: rgba(240, 233, 243, .16); }
+}
+:root[data-theme="dark"] .ld { --ld-track: rgba(240, 233, 243, .16); }
+.ld.is-leaving { opacity: 0; transform: scale(1.03); visibility: hidden; pointer-events: none; }
+.ld::before {
+content: ""; position: absolute; inset: -10%; pointer-events: none;
+background:
+radial-gradient(38% 30% at 22% 28%, var(--blob-a, #e6dcf0), transparent 70%),
+radial-gradient(34% 28% at 80% 70%, var(--blob-b, #f6d9df), transparent 70%),
+radial-gradient(30% 26% at 70% 18%, var(--blob-c, #d9ead9), transparent 72%);
+opacity: .85;
+}
+.ld::after {
+content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .5 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.ld-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+.ld-wrap {
+--cw: min(92vw, 600px, calc((100vh - 170px) * 16 / 9));
+--cw: min(92vw, 600px, calc((100svh - 170px) * 16 / 9));
+position: relative; z-index: 1; width: var(--cw);
+display: grid; justify-items: center; gap: 14px;
+opacity: 0; transform: translateY(8px) scale(.98); transition: opacity .6s ease, transform .6s ease;
+}
+.ld.is-ready .ld-wrap { opacity: 1; transform: none; }
+.ld-card {
+position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+border: 7px solid var(--card, #fffcfd); border-radius: 36px; background: #f6efe2;
+box-shadow: 0 26px 50px -30px var(--shadow, rgba(78, 48, 90, .5));
+transform: rotate(-1.4deg);
+}
+.ld-card img, .ld-card video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.ld-poster { z-index: 0; }
+.ld-vid { z-index: 1; opacity: 0; transition: opacity .35s ease; background: transparent; }
+.ld-vid.is-on { opacity: 1; }
+.ld-fin { z-index: 2; }
+.ld-cheer { z-index: 3; opacity: 0; }
+.ld-cap {
+position: relative; margin: 0; height: 1.9em; width: 100%; text-align: center;
+font: italic 500 clamp(15px, 3.6vw, 19px)/1.9 "Lora", Georgia, serif; color: var(--ink-soft, #675d70);
+}
+.ld-cap span { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+.ld[data-stage="0"] .c-0, .ld[data-stage="1"] .c-1, .ld[data-stage="2"] .c-2, .ld[data-stage="3"] .c-3 { opacity: 1; }
+.ld:not([data-stage]) .c-0 { opacity: 1; }
+.ld-meter { display: flex; align-items: center; gap: 12px; width: min(100%, 360px); }
+.ld-track { position: relative; flex: 1; height: 10px; border-radius: 999px; background: var(--ld-track); overflow: hidden; }
+.ld-bar { position: absolute; inset: 0; border-radius: inherit; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, var(--ld-fill-a), var(--ld-fill-b)); }
+.ld-pct { min-width: 3.2em; text-align: right; font: 500 14px/1 "Poppins", system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink-soft, #675d70); }
+.ld.is-done:not(.is-fin) .ld-card { animation: ld-hop .9s ease-out 2; }
+.ld.is-done:not(.is-fin) .ld-cheer { opacity: 1; animation: ld-pop .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.ld.is-done .ld-cap span { opacity: 0; }
+.ld.is-done .ld-cap .c-d { opacity: 1; }
+.ld.is-done .ld-pct { color: var(--berry, #8a4658); }
+@keyframes ld-pop { 0% { opacity: 0; transform: scale(.94); } 100% { opacity: 1; transform: none; } }
+@keyframes ld-hop { 0%, 100% { transform: rotate(-1.4deg) translateY(0); } 40% { transform: rotate(-1.4deg) translateY(-10px); } 70% { transform: rotate(-1.4deg) translateY(1px); } }
+@media (max-height: 420px) { .ld-wrap { gap: 8px; } .ld-card { border-width: 5px; border-radius: 28px; } }
+@media (prefers-reduced-motion: reduce) {
+.ld-vid { display: none; }
+.ld, .ld-wrap, .ld-cap span { transition: none; }
+.ld.is-done .ld-card, .ld.is-done .ld-cheer { animation: none; }
+}
+</style>
 </head>
 <body>
+<div id="loader" class="ld" role="progressbar" aria-label="Loading the portfolio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-busy="true">
+  <div class="ld-wrap">
+    <div class="ld-card" id="ld-card">
+      <img class="ld-still ld-poster" src="Asset/loader/repair-poster.webp" alt="" width="960" height="540" decoding="async">
+      <video class="ld-vid ld-loop" data-src="Asset/loader/repair.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <video class="ld-vid ld-fin" data-src="Asset/loader/repair-finish.mp4" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <img class="ld-still ld-cheer" src="Asset/loader/repair-done.webp" alt="" width="960" height="540" decoding="async">
+    </div>
+    <p class="ld-cap" aria-hidden="true">
+      <span class="c-0">Tightening a few bolts</span>
+      <span class="c-1">Reading the robot's logs</span>
+      <span class="c-2">Welding the wobbly knee</span>
+      <span class="c-3">One last polish</span>
+      <span class="c-d">All fixed. Welcome in!</span>
+    </p>
+    <div class="ld-meter" aria-hidden="true">
+      <div class="ld-track"><i class="ld-bar" id="ld-bar"></i></div>
+      <span class="ld-pct" id="ld-pct">0%</span>
+    </div>
+    <p class="ld-sr" id="ld-sr">Loading the portfolio</p>
+  </div>
+</div>
 <a class="skip" href="#about">Skip to content</a>
 
 <header class="nav" id="top">
@@ -160,7 +260,7 @@
           <p class="job-meta"><time>Nov 2025</time> to <time>Jan 2026</time>, West Java</p>
         </div>
         <ul>
-          <li>Orchestrated the full development of a production-ready Boom Gate system, overseeing user requirements validation, solution design and embedded systems engineering.</li>
+          <li>Led the full development of a production-ready Boom Gate system, overseeing user requirements validation, solution design and embedded systems engineering.</li>
           <li>Developed and deployed an Automatic License Plate Recognition (ALPR) feature using IP cameras and single-board computers.</li>
         </ul>
       </li>
@@ -312,7 +412,7 @@
           <h3>Joint camera depth estimation</h3>
           <p>Estimates how far each joint of the human body is from the camera, using pose landmarks together with a depth map.</p>
           <ul class="tags"><li>Python</li><li>Computer vision</li></ul>
-          <p class="proj-note">Telkom  University, 2025.</p>
+          <p class="proj-note">Telkom University, 2025.</p>
         </div>
       </article>
 
@@ -538,6 +638,168 @@
   <div class="lb-stage"><img id="lb-img" src="" alt=""></div>
 </dialog>
 
+<script id="loader-js">
+/* Loader progress: tracks the real download of every image and the fonts. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var L = document.getElementById("loader");
+  if (!L) return;
+
+  var SIZES = {"brand/eon-ink.png":11213,"brand/eon-light.png":10824,"certs/alibaba-devops-thumb.jpg":32052,"certs/dicoding-finlit-thumb.jpg":36928,"certs/duolingo-2025-thumb.jpg":52995,"certs/ecct-2025-thumb.jpg":65389,"certs/huawei-intern-thumb.jpg":57666,"certs/ieee-sps-2024-thumb.jpg":37638,"certs/innovillage-2024-thumb.jpg":52084,"certs/lks-2019-thumb.jpg":45452,"certs/mikrotik-2019-thumb.jpg":139647,"certs/pln-ice-2023-thumb.jpg":50811,"certs/softt-2025-thumb.jpg":99166,"certs/vsga-2020-thumb.jpg":51712,"gif/about-read.gif":780607,"gif/awards-jump.gif":871668,"gif/contact-sleep.gif":900176,"gif/hero-wave.gif":1310481,"gif/projects-think.gif":1146572,"gif/work-pump.gif":823785,"poster/about-read.webp":10876,"poster/awards-jump.webp":8052,"poster/contact-sleep.webp":10868,"poster/hero-wave.webp":13740,"poster/projects-think.webp":9266,"poster/work-pump.webp":9726,"projects/LPR.png":486014,"projects/RPA.png":663260,"projects/depth.jpg":54398,"projects/math-solver-poster.jpg":29509,"projects/math-solver.gif":395371,"projects/micro-doppler-simulator.png":640771,"projects/mt-system.jpg":53041,"projects/qff-wm.jpg":191939,"stickers/bored.webp":18988,"stickers/fight.webp":19668,"stickers/glance.webp":15602,"stickers/jump.webp":16990,"stickers/munch.webp":18078,"stickers/read.webp":18784,"stickers/shock.webp":18882,"stickers/sleep.webp":20560,"stickers/think.webp":16744,"stickers/thumbs.webp":18986,"stickers/wave.webp":19508,"stickers/worry.webp":17174};
+  var FONT_W = 84722;
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var pctEl = document.getElementById("ld-pct");
+  var barEl = document.getElementById("ld-bar");
+  var t0 = Date.now();
+  var MIN = 1800, HOLD = 1100, FIN_HOLD = 1600, MAX = 25000, seen = false;
+  try {
+    seen = !!sessionStorage.getItem("eon-intro-seen");
+    if (seen) MIN = 900;
+    sessionStorage.setItem("eon-intro-seen", "1");
+  } catch (e) { /* storage blocked, keep the defaults */ }
+  if (reduce) { MIN = 600; HOLD = 500; }
+
+  var items = [], totalW = FONT_W, doneW = 0, fontsDone = false, allSettled = false;
+  var target = 0, shown = 0, lastPct = -1, finished = false, left = 0;
+
+  /* the looping video: only fetched when motion is welcome; it fades in over the poster once it actually plays */
+  var vid = L.querySelector(".ld-loop");
+  var fin = L.querySelector(".ld-fin");
+  var useFin = !!(fin && !reduce && !seen && fin.getAttribute("data-src"));
+  if (vid && !reduce && vid.getAttribute("data-src")) {
+    vid.addEventListener("playing", function () {
+      vid.classList.add("is-on");
+      /* the finale is small; it is fetched only once the loop is playing, so it never races the first paint */
+      if (useFin && !fin.src) { fin.muted = true; fin.preload = "auto"; fin.src = fin.getAttribute("data-src"); }
+    });
+    vid.muted = true;
+    vid.src = vid.getAttribute("data-src");
+    vid.preload = "auto";
+    try {
+      var pr = vid.play();
+      if (pr && pr.catch) pr.catch(function () { /* autoplay refused: the poster stays */ });
+    } catch (e) { /* the poster stays */ }
+  }
+
+  /* the card shows as soon as its small poster is in (the video paints over it when it plays) */
+  var poster = L.querySelector(".ld-poster"), readied = false;
+  function ready() { if (readied) return; readied = true; L.classList.add("is-ready"); }
+  if (!poster || (poster.complete && poster.naturalWidth)) ready();
+  else { poster.addEventListener("load", ready); poster.addEventListener("error", ready); }
+  setTimeout(ready, 1500);
+
+  function srcOf(img) {
+    var p = img.parentNode;
+    if (p && p.tagName === "PICTURE") {
+      var s = p.getElementsByTagName("source");
+      for (var k = 0; k < s.length; k++) {
+        if (!s[k].media || (window.matchMedia && window.matchMedia(s[k].media).matches)) {
+          var set = s[k].getAttribute("srcset");
+          if (set) return set.split(/\s+/)[0];
+        }
+      }
+    }
+    return img.getAttribute("src") || "";
+  }
+  function weight(src) {
+    var k = src.split("Asset/")[1];
+    k = k ? decodeURIComponent(k.split("?")[0]) : "";
+    return SIZES[k] || 30000;
+  }
+
+  function collect() {
+    var imgs = document.images, list = [];
+    for (var n = 0; n < imgs.length; n++) {
+      if (L.contains(imgs[n])) continue;
+      var it = { img: imgs[n], w: weight(srcOf(imgs[n])), done: false };
+      items.push(it); totalW += it.w; left++;
+      list.push(it);
+    }
+    function fin(item) {
+      if (item.done) return;
+      item.done = true; doneW += item.w; left--;
+      if (left <= 0) allSettled = true;
+    }
+    list.forEach(function (item) {          /* counted first, so a cached image cannot end the count early */
+      var img = item.img;
+      if (img.loading === "lazy") img.loading = "eager";   /* fetch the lazy ones now */
+      if (img.complete) fin(item);
+      else {
+        img.addEventListener("load", function () { fin(item); });
+        img.addEventListener("error", function () { fin(item); });
+      }
+    });
+    if (left <= 0) allSettled = true;
+  }
+
+  function watchFonts() {
+    function fd() { fontsDone = true; }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fd, fd);
+      setTimeout(fd, 8000);
+    } else fd();
+  }
+
+  function render(v) {
+    var pct = Math.round(v * 100);
+    if (pct === lastPct) return;
+    lastPct = pct;
+    if (pctEl) pctEl.textContent = pct + "%";
+    if (barEl) barEl.style.transform = "scaleX(" + v.toFixed(3) + ")";
+    L.style.setProperty("--p", v.toFixed(3));
+    L.setAttribute("aria-valuenow", String(pct));
+    L.setAttribute("data-stage", v >= 0.85 ? "3" : v >= 0.55 ? "2" : v >= 0.25 ? "1" : "0");
+  }
+
+  function leave() {
+    L.classList.add("is-leaving");
+    root.classList.remove("is-loading");
+    setTimeout(function () { if (L.parentNode) L.parentNode.removeChild(L); }, 900);
+  }
+  function finish() {
+    if (finished) return;
+    finished = true;
+    render(1);
+    var hold = HOLD;
+    /* play the finale only if it is already buffered; otherwise the cheering still covers it */
+    if (useFin && fin.src && fin.readyState >= 3) {
+      L.classList.add("is-fin");
+      hold = FIN_HOLD;
+      fin.addEventListener("playing", function () { fin.classList.add("is-on"); });
+      try {
+        fin.currentTime = 0;
+        var fp = fin.play();
+        if (fp && fp.catch) fp.catch(function () { L.classList.remove("is-fin"); });
+      } catch (e) { L.classList.remove("is-fin"); }
+    }
+    L.classList.add("is-done");
+    if (vid) setTimeout(function () { try { vid.pause(); } catch (e) { /* ignore */ } }, 700);
+    L.setAttribute("aria-busy", "false");
+    var sr = document.getElementById("ld-sr");
+    if (sr) sr.textContent = "Loaded";
+    setTimeout(leave, hold);
+  }
+
+  function frame() {
+    if (finished) return;
+    var real = Math.min(1, (doneW + (fontsDone ? FONT_W : 0)) / totalW);
+    target = (allSettled && fontsDone) ? 1 : Math.min(real, 0.99);
+    shown += (target - shown) * 0.07;           /* eased, never ahead of the real progress */
+    if (target - shown < 0.004) shown = target;
+    render(shown);
+    if (allSettled && fontsDone && shown >= 1 && Date.now() - t0 >= MIN) finish();
+    else window.requestAnimationFrame(frame);
+  }
+
+  function start() { collect(); watchFonts(); window.requestAnimationFrame(frame); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+
+  /* never trap the visitor: leave after MAX even on a very slow link */
+  setTimeout(finish, MAX);
+})();
+</script>
 <script src="script.js"></script>
 </body>
 </html>
