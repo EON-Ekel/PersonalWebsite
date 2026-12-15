@@ -137,6 +137,60 @@
     } else { selectMail(); done(false); }
   });
 
+  /* ---------------------------------------------------------- parallax */
+  /* data-scroll="0.2": drifts down with the scroll position (the hero, which starts at the top)
+     data-depth="0.1":  positive lags behind the page, negative runs ahead, measured from the middle of the screen */
+  (function () {
+    if (!("translate" in root.style)) return;
+    var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var layers = $$("[data-scroll], [data-depth]").map(function (el) {
+      return { el: el, scroll: parseFloat(el.getAttribute("data-scroll")), depth: parseFloat(el.getAttribute("data-depth")), y: 0 };
+    });
+    if (!layers.length) return;
+    var MAX = 110, vh = window.innerHeight, queued = false, on = false;
+
+    function frame() {
+      queued = false;
+      var sy = window.pageYOffset, amp = window.innerWidth < 700 ? 0.6 : 1;
+      layers.forEach(function (L) {
+        var v;
+        if (!isNaN(L.scroll)) {
+          if (sy > vh * 1.5) return;                       /* the hero is long gone */
+          v = sy * L.scroll;
+        } else {
+          var r = L.el.getBoundingClientRect();
+          var mid = r.top + r.height / 2 - L.y;            /* where it sits without the shift */
+          if (mid < -vh || mid > vh * 2) return;           /* far off screen */
+          v = (vh / 2 - mid) * L.depth;
+        }
+        var cap = isNaN(L.scroll) ? MAX : vh;
+        v = Math.round(Math.max(-cap, Math.min(cap, v * amp)) * 10) / 10;
+        if (v === L.y) return;
+        L.y = v;
+        L.el.style.translate = "0 " + v + "px";
+      });
+    }
+    function ask() { if (!queued) { queued = true; window.requestAnimationFrame(frame); } }
+    function onResize() { vh = window.innerHeight; ask(); }
+    function start() {
+      if (on) return;
+      on = true;
+      window.addEventListener("scroll", ask, { passive: true });
+      window.addEventListener("resize", onResize);
+      ask();
+    }
+    function stop() {
+      if (!on) return;
+      on = false;
+      window.removeEventListener("scroll", ask);
+      window.removeEventListener("resize", onResize);
+      layers.forEach(function (L) { L.y = 0; L.el.style.translate = ""; });
+    }
+    function sync() { if (mq && mq.matches) stop(); else start(); }
+    if (mq && mq.addEventListener) mq.addEventListener("change", sync);
+    sync();
+  })();
+
   /* ---------------------------------------------------------- footer year */
   var y = $("#year");
   if (y) y.textContent = new Date().getFullYear();
